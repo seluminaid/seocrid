@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0E7C4A" id="browserThemeColor">
 <title>SeOCR — Free Online Image to Text (OCR)</title>
-<meta name="description" content="Extract text from photos, screenshots, and scanned PDFs in English and Indonesian, right in your browser.">
+<meta name="description" content="Extract text from photos, screenshots, and scanned PDFs in English, Indonesian, and more, right in your browser.">
 <meta property="og:title" content="SeOCR — Free Online Image to Text (OCR)">
-<meta property="og:description" content="Extract text from photos, screenshots, and scanned PDFs in English and Indonesian, right in your browser.">
+<meta property="og:description" content="Extract text from photos, screenshots, and scanned PDFs in English, Indonesian, and more, right in your browser.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="shortcut icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -147,6 +151,40 @@ dialog form { margin-top: 16px; }
   .generator-card { padding: 18px; }
   .hero { padding-top: 44px; }
 }
+.field select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: 0.95rem; }
+.field select:focus { border-color: var(--accent); }
+.mini { min-height: 40px; padding: 8px 14px; font-size: 0.85rem; }
+.stage-box { margin-top: 14px; }
+.stage-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.stage-bar .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.stage { position: relative; display: block; width: 100%; max-width: 560px; margin: 0 auto; line-height: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-2); }
+.stage canvas { display: block; width: 100%; height: auto; }
+.stage.cropping { cursor: crosshair; touch-action: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+.crop { position: absolute; border: 2px solid var(--accent); box-shadow: 0 0 0 9999px rgba(0,0,0,0.5); cursor: move; }
+.crop i { position: absolute; width: 18px; height: 18px; background: var(--accent); border: 2px solid #fff; border-radius: 50%; }
+.crop i::before { content: ""; position: absolute; inset: -14px; }
+.crop i[data-h="nw"] { left: -10px; top: -10px; cursor: nwse-resize; }
+.crop i[data-h="ne"] { right: -10px; top: -10px; cursor: nesw-resize; }
+.crop i[data-h="sw"] { left: -10px; bottom: -10px; cursor: nesw-resize; }
+.crop i[data-h="se"] { right: -10px; bottom: -10px; cursor: nwse-resize; }
+.stage-hint { margin: 8px 0 0; text-align: center; }
+.exp-hint { margin: 12px 0 0; font-size: 0.8rem; color: var(--text-dim); }
+.rempty { display: none; }
+@media (min-width: 1000px) {
+  .generator-section { max-width: 1080px; }
+  .generator-card { padding: 32px; }
+  .pane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .col-l, .col-r { min-width: 0; }
+  .col-r { min-height: 420px; padding: 22px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--surface-2); display: grid; align-content: center; }
+  .col-r:has(#result:not([hidden])), .col-r:has(#stageBox:not([hidden])) { align-content: start; border-style: solid; }
+  .col-r .result-area { margin-top: 0; border: 0; padding: 0; background: none; }
+  .col-r .stage-box { margin-top: 0; }
+  .col-r #stageBox:not([hidden]) + #result:not([hidden]) { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .rempty { display: grid; justify-items: center; gap: 8px; text-align: center; color: var(--text-dim); padding: 40px 0; }
+  .rempty svg { opacity: 0.6; }
+  .rempty p { margin: 0; font-size: 0.92rem; }
+  .col-r:has(#result:not([hidden])) .rempty, .col-r:has(#stageBox:not([hidden])) .rempty { display: none; }
+}
 .footer { border-top: 1px solid var(--border); padding: 40px 0 0; }
 .footer-inner { max-width: 960px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: 1fr; gap: 24px; }
 .footer-brand p.footer-title { font-family: var(--font-display); font-weight: 700; margin: 0 0 6px; font-size: 1.05rem; }
@@ -200,7 +238,8 @@ dialog form { margin-top: 16px; }
   <section class="generator-section" id="generator">
     <div class="generator-card">
 
-      <div id="panel">
+      <div id="panel" class="pane">
+      <div class="col-l">
         <label id="dz" class="dz" for="fileInput" tabindex="0">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>
           <span class="dz-t" data-i18n="drop_t">Drop an image or PDF here</span>
@@ -211,20 +250,56 @@ dialog form { margin-top: 16px; }
 
         <ul id="fileList" class="files"></ul>
 
+        <div id="stageBox" class="stage-box" hidden>
+          <div class="stage-bar">
+            <button id="cropBtn" class="btn btn-ghost mini" type="button" aria-pressed="false" data-i18n="btn_crop">Select area</button>
+            <button id="cropReset" class="btn btn-ghost mini" type="button" hidden data-i18n="btn_crop_reset">Reset area</button>
+            <button id="viewBtn" class="btn btn-ghost mini" type="button" aria-pressed="false" data-i18n="btn_prev">Preview cleanup</button>
+          </div>
+          <div id="stage" class="stage">
+            <canvas id="stageCv" width="10" height="10" role="img" data-i18n-aria="aria_stage" aria-label="Image preview"></canvas>
+            <div id="cropBox" class="crop" hidden><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div>
+          </div>
+          <p id="stageHint" class="hint stage-hint"></p>
+        </div>
+
         <div class="opts">
-          <fieldset class="field">
-            <legend data-i18n="lbl_lang">Language in the file</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="lang" value="both" checked><span data-i18n="lang_both">English + Indonesian</span></label>
-              <label class="choice"><input type="radio" name="lang" value="en"><span data-i18n="lang_en">English</span></label>
-              <label class="choice"><input type="radio" name="lang" value="id"><span data-i18n="lang_id">Indonesian</span></label>
-            </div>
-          </fieldset>
+          <div class="field">
+            <label for="langSel" data-i18n="lbl_lang">Language in the file</label>
+            <select id="langSel">
+              <optgroup data-i18n-label="lg_common" label="Common">
+                <option value="both" data-i18n="lang_both">English + Indonesian</option>
+                <option value="en" data-i18n="lang_en">English</option>
+                <option value="id" data-i18n="lang_id">Indonesian</option>
+              </optgroup>
+              <optgroup data-i18n-label="lg_more" label="More languages">
+                <option value="jav" data-i18n="lg_jav">Javanese</option>
+                <option value="msa" data-i18n="lg_msa">Malay</option>
+                <option value="ara" data-i18n="lg_ara">Arabic</option>
+                <option value="chi_sim" data-i18n="lg_chi_sim">Chinese (Simplified)</option>
+                <option value="chi_tra" data-i18n="lg_chi_tra">Chinese (Traditional)</option>
+                <option value="jpn" data-i18n="lg_jpn">Japanese</option>
+                <option value="kor" data-i18n="lg_kor">Korean</option>
+                <option value="tha" data-i18n="lg_tha">Thai</option>
+                <option value="hin" data-i18n="lg_hin">Hindi</option>
+                <option value="rus" data-i18n="lg_rus">Russian</option>
+                <option value="fra" data-i18n="lg_fra">French</option>
+                <option value="deu" data-i18n="lg_deu">German</option>
+                <option value="spa" data-i18n="lg_spa">Spanish</option>
+                <option value="por" data-i18n="lg_por">Portuguese</option>
+                <option value="nld" data-i18n="lg_nld">Dutch</option>
+              </optgroup>
+            </select>
+            <p class="hint" id="langHint" style="margin:6px 0 0" hidden data-i18n="hint_big">This language has a large data file that downloads the first time.</p>
+          </div>
           <div id="optEnhance" class="field" hidden>
-            <div class="choices">
-              <label class="choice"><input type="checkbox" id="enhance" checked><span data-i18n="opt_enhance">Fix tilt and uneven lighting</span></label>
-            </div>
-            <p class="hint" style="margin:6px 0 0" data-i18n="opt_enhance_h">Helps with camera photos. Turn it off for clean screenshots if the result looks worse.</p>
+            <label for="cleanup" data-i18n="lbl_clean">Image cleanup</label>
+            <select id="cleanup">
+              <option value="auto" data-i18n="cl_auto">Auto: straighten and even out light</option>
+              <option value="strong" data-i18n="cl_strong">Strong: faded or low-quality scans</option>
+              <option value="off" data-i18n="cl_off">Off (clean screenshots)</option>
+            </select>
+            <p class="hint" style="margin:6px 0 0" data-i18n="opt_enhance_h">Auto helps with camera photos.</p>
           </div>
           <div id="optPages" class="field" hidden>
             <label for="pageRange" data-i18n="lbl_pages">Pages (optional)</label>
@@ -242,6 +317,12 @@ dialog form { margin-top: 16px; }
         <p id="status" class="status" role="status"></p>
         <progress id="prog" max="1" value="0" hidden></progress>
 
+      </div>
+      <div class="col-r">
+        <div class="rempty">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>
+          <p data-i18n="rempty_t">Your text will appear here.</p>
+        </div>
         <div id="result" class="result-area" hidden>
           <h3 id="resTitle"></h3>
           <p id="resStats" class="res-stats"></p>
@@ -251,9 +332,13 @@ dialog form { margin-top: 16px; }
           <div class="result-actions">
             <button id="copyBtn" class="btn btn-primary" type="button"></button>
             <button id="dlBtn" class="btn btn-ghost" type="button" data-i18n="btn_dl">Download .txt</button>
+            <button id="docxBtn" class="btn btn-ghost" type="button" data-i18n="btn_docx">Download .docx</button>
+            <button id="pdfBtn" class="btn btn-ghost" type="button" data-i18n="btn_pdf">Searchable PDF</button>
             <button id="again" class="btn btn-ghost" type="button" data-i18n="btn_again">Process Another File</button>
           </div>
+          <p id="expHint" class="exp-hint" data-i18n="exp_hint">The searchable PDF keeps the original look and adds a hidden text layer from OCR. Your edits above are not included in it.</p>
         </div>
+      </div>
       </div>
 
       <p class="privacy-note" data-i18n="privacy_note">Your files are read in your browser and are not uploaded to a server by this app.</p>
@@ -318,7 +403,7 @@ dialog form { margin-top: 16px; }
         <li><a href="https://seluminaid.github.io/sepdfid/">SePDF</a></li>
         <li><a href="#top" aria-current="page">SeOCR</a></li>
         <li><a href="https://seluminaid.github.io/secolorid/">SeColor</a></li>
-        <li><a href="https://seluminaid.github.io/seapkid/">SeApk</a></li>
+        <li><a href="https://seluminaid.github.io/seapkid/">SeAPK</a></li>
       </ul>
     </div>
   </div>
@@ -359,6 +444,11 @@ const SRC = {
   pdfWorker: ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js', 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js']
 };
 const LANGS = { both: ['eng', 'ind'], en: ['eng'], id: ['ind'] };
+['jav', 'msa', 'ara', 'chi_sim', 'chi_tra', 'jpn', 'kor', 'tha', 'hin', 'rus', 'fra', 'deu', 'spa', 'por', 'nld'].forEach((c) => { LANGS[c] = [c, 'eng']; });
+const NON_LATIN = ['ara', 'chi_sim', 'chi_tra', 'jpn', 'kor', 'tha', 'hin', 'rus'];
+const BIG_LANGS = ['chi_sim', 'chi_tra', 'jpn', 'kor'];
+const PDFLIB_SRC = ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', 'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js'];
+const MARK_RE = /^--- (Page|Halaman) \d+ ---$/;
 const IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/bmp', 'image/gif'];
 
 const I18N = {
@@ -383,8 +473,28 @@ const I18N = {
     st_engine: 'Preparing the OCR engine…',
     st_image: 'Reading text…',
     st_enhance: 'Straightening and cleaning the image…',
-    opt_enhance: 'Fix tilt and uneven lighting',
-    opt_enhance_h: 'Helps with camera photos. Turn it off for clean screenshots if the result looks worse.',
+    rempty_t: 'Your text will appear here.',
+    lbl_clean: 'Image cleanup',
+    cl_auto: 'Auto: straighten and even out light',
+    cl_strong: 'Strong: faded or low-quality scans',
+    cl_off: 'Off (clean screenshots)',
+    opt_enhance_h: 'Auto helps with camera photos. Strong boosts contrast and sharpens faint text. Choose Off for clean screenshots.',
+    btn_crop: 'Select area', btn_crop_done: 'Done selecting', btn_crop_reset: 'Reset area',
+    btn_prev: 'Preview cleanup', btn_prev_off: 'Show original', btn_prev_busy: 'Processing…',
+    aria_stage: 'Image preview',
+    stg_whole: 'The whole image will be read.',
+    stg_crop: 'Only the selected area will be read.',
+    stg_drag: 'Drag on the image to choose the area to read. Drag the dots to adjust.',
+    stg_prev: 'This is what the OCR engine will read.',
+    btn_docx: 'Download .docx', btn_pdf: 'Searchable PDF', btn_pdf_busy: 'Making PDF…', btn_docx_busy: 'Making file…',
+    exp_hint: 'The searchable PDF keeps the original look and adds a hidden text layer from OCR. Your edits above are not included in it.',
+    e_pdflib: 'The PDF tool could not be loaded. Check your internet connection and try again.',
+    e_export: 'The file could not be created. Try again.',
+    hint_big: 'This language has a large data file (up to about 20 MB) that downloads the first time.',
+    lg_common: 'Common', lg_more: 'More languages (read together with English)',
+    lg_jav: 'Javanese', lg_msa: 'Malay', lg_ara: 'Arabic', lg_chi_sim: 'Chinese (Simplified)', lg_chi_tra: 'Chinese (Traditional)',
+    lg_jpn: 'Japanese', lg_kor: 'Korean', lg_tha: 'Thai', lg_hin: 'Hindi', lg_rus: 'Russian', lg_fra: 'French', lg_deu: 'German',
+    lg_spa: 'Spanish', lg_por: 'Portuguese', lg_nld: 'Dutch',
     st_page: 'Reading page {0} of {1}…',
     st_cancelled: 'Cancelled.',
     res_title: 'Text extracted',
@@ -413,7 +523,7 @@ const I18N = {
     e_ocr: 'Something went wrong while reading the text. Try again or use a smaller file.',
     why_title: 'Why SeOCR?',
     f1_t: 'Private', f1_d: 'Files stay in your browser. Nothing is uploaded.',
-    f2_t: 'Indonesian and English', f2_d: 'Reads both languages, even in the same document.',
+    f2_t: 'Many languages', f2_d: 'Reads Indonesian and English, plus Arabic, Chinese, Japanese, Korean, and more.',
     f3_t: 'Free', f3_d: 'No account required.',
     tips_title: 'Tips for better results',
     tip1_t: 'Keep it sharp', tip1_d: 'Blurry photos are the main cause of wrong letters. Hold the camera steady and use good light.',
@@ -451,8 +561,28 @@ const I18N = {
     st_engine: 'Menyiapkan mesin OCR…',
     st_image: 'Membaca teks…',
     st_enhance: 'Meluruskan dan membersihkan gambar…',
-    opt_enhance: 'Luruskan foto dan ratakan cahaya',
-    opt_enhance_h: 'Membantu untuk foto dari kamera. Matikan untuk screenshot yang bersih jika hasilnya malah lebih buruk.',
+    rempty_t: 'Teksnya akan muncul di sini.',
+    lbl_clean: 'Pembersihan gambar',
+    cl_auto: 'Otomatis: luruskan dan ratakan cahaya',
+    cl_strong: 'Kuat: scan pudar atau kualitas rendah',
+    cl_off: 'Mati (screenshot yang bersih)',
+    opt_enhance_h: 'Otomatis membantu foto dari kamera. Kuat menaikkan kontras dan mempertajam tulisan samar. Pilih Mati untuk screenshot yang bersih.',
+    btn_crop: 'Pilih area', btn_crop_done: 'Selesai memilih', btn_crop_reset: 'Reset area',
+    btn_prev: 'Pratinjau pembersihan', btn_prev_off: 'Tampilkan asli', btn_prev_busy: 'Memproses…',
+    aria_stage: 'Pratinjau gambar',
+    stg_whole: 'Seluruh gambar akan dibaca.',
+    stg_crop: 'Hanya area yang dipilih yang akan dibaca.',
+    stg_drag: 'Geser di atas gambar untuk memilih area yang dibaca. Geser titiknya untuk menyesuaikan.',
+    stg_prev: 'Seperti inilah yang akan dibaca mesin OCR.',
+    btn_docx: 'Unduh .docx', btn_pdf: 'PDF yang bisa dicari', btn_pdf_busy: 'Membuat PDF…', btn_docx_busy: 'Membuat file…',
+    exp_hint: 'PDF yang bisa dicari mempertahankan tampilan asli dan menambah lapisan teks tersembunyi dari OCR. Perubahan yang Anda buat di atas tidak ikut.',
+    e_pdflib: 'Alat PDF tidak bisa dimuat. Periksa koneksi internet Anda lalu coba lagi.',
+    e_export: 'File tidak bisa dibuat. Coba lagi.',
+    hint_big: 'Bahasa ini punya file data besar (sampai sekitar 20 MB) yang diunduh saat pertama dipakai.',
+    lg_common: 'Umum', lg_more: 'Bahasa lain (dibaca bersama Inggris)',
+    lg_jav: 'Jawa', lg_msa: 'Melayu', lg_ara: 'Arab', lg_chi_sim: 'Mandarin (Sederhana)', lg_chi_tra: 'Mandarin (Tradisional)',
+    lg_jpn: 'Jepang', lg_kor: 'Korea', lg_tha: 'Thai', lg_hin: 'Hindi', lg_rus: 'Rusia', lg_fra: 'Prancis', lg_deu: 'Jerman',
+    lg_spa: 'Spanyol', lg_por: 'Portugis', lg_nld: 'Belanda',
     st_page: 'Membaca halaman {0} dari {1}…',
     st_cancelled: 'Dibatalkan.',
     res_title: 'Teks berhasil diambil',
@@ -481,7 +611,7 @@ const I18N = {
     e_ocr: 'Terjadi masalah saat membaca teks. Coba lagi atau pakai file yang lebih kecil.',
     why_title: 'Kenapa SeOCR?',
     f1_t: 'Privat', f1_d: 'File tetap di browser Anda. Tidak ada yang diunggah.',
-    f2_t: 'Indonesia dan Inggris', f2_d: 'Membaca kedua bahasa, bahkan dalam satu dokumen.',
+    f2_t: 'Banyak bahasa', f2_d: 'Membaca Indonesia dan Inggris, juga Arab, Mandarin, Jepang, Korea, dan lainnya.',
     f3_t: 'Gratis', f3_d: 'Tanpa perlu akun.',
     tips_title: 'Tips agar hasil lebih baik',
     tip1_t: 'Pastikan tajam', tip1_d: 'Foto buram adalah penyebab utama huruf salah. Pegang kamera dengan stabil dan gunakan cahaya yang cukup.',
@@ -515,7 +645,13 @@ const state = {
   error: null,
   result: null,
   copied: false,
-  dlUrl: null
+  dlUrl: null,
+  crop: null,
+  cropMode: false,
+  previewOn: false,
+  previewBusy: false,
+  exportPages: [],
+  exporting: null
 };
 
 const $ = (id) => document.getElementById(id);
@@ -624,16 +760,27 @@ function scaleFor(w, h) {
   return 1;
 }
 
-function imageToCanvas(img) {
-  const s = scaleFor(img.w, img.h);
+function imageToCanvas(img, crop) {
+  const r = crop || { x: 0, y: 0, w: img.w, h: img.h };
+  const s = scaleFor(r.w, r.h);
   const c = document.createElement('canvas');
-  c.width = Math.max(1, Math.round(img.w * s));
-  c.height = Math.max(1, Math.round(img.h * s));
+  c.width = Math.max(1, Math.round(r.w * s));
+  c.height = Math.max(1, Math.round(r.h * s));
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, c.width, c.height);
-  ctx.drawImage(img.src, 0, 0, c.width, c.height);
+  ctx.drawImage(img.src, r.x, r.y, r.w, r.h, 0, 0, c.width, c.height);
   return c;
+}
+
+function cropRect(img) {
+  const c = state.crop;
+  if (!c || c.w < 0.02 || c.h < 0.02) return null;
+  const x = Math.max(0, Math.min(img.w - 8, Math.round(c.x * img.w)));
+  const y = Math.max(0, Math.min(img.h - 8, Math.round(c.y * img.h)));
+  const w = Math.max(8, Math.min(img.w - x, Math.round(c.w * img.w)));
+  const h = Math.max(8, Math.min(img.h - y, Math.round(c.h * img.h)));
+  return { x, y, w, h };
 }
 
 function grayFromCanvas(c) {
@@ -932,6 +1079,62 @@ function enhanceCanvas(c) {
   return grayToCanvas(flattenGray(g, w, h), w, h);
 }
 
+function strongCanvas(c) {
+  const w = c.width;
+  const h = c.height;
+  const g = grayFromCanvas(c);
+  const hist = new Uint32Array(256);
+  for (let i = 0; i < g.length; i += 3) hist[g[i]]++;
+  const total = Math.ceil(g.length / 3);
+  const cut = total * 0.01;
+  let lo = 0;
+  let hi = 255;
+  let acc = 0;
+  for (let i = 0; i < 256; i++) { acc += hist[i]; if (acc >= cut) { lo = i; break; } }
+  acc = 0;
+  for (let i = 255; i >= 0; i--) { acc += hist[i]; if (acc >= cut) { hi = i; break; } }
+  if (hi - lo < 30) { lo = 0; hi = 255; }
+  const k = 255 / (hi - lo);
+  for (let i = 0; i < g.length; i++) {
+    const v = (g[i] - lo) * k;
+    g[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+  }
+  const W = w + 1;
+  const I = new Float64Array(W * (h + 1));
+  for (let y = 0; y < h; y++) {
+    let row = 0;
+    for (let x = 0; x < w; x++) {
+      row += g[y * w + x];
+      I[(y + 1) * W + x + 1] = I[y * W + x + 1] + row;
+    }
+  }
+  const r = Math.max(8, Math.round(Math.min(w, h) / 24));
+  const out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.max(0, y - r);
+    const y1 = Math.min(h - 1, y + r);
+    for (let x = 0; x < w; x++) {
+      const x0 = Math.max(0, x - r);
+      const x1 = Math.min(w - 1, x + r);
+      const sum = I[(y1 + 1) * W + x1 + 1] - I[y0 * W + x1 + 1] - I[(y1 + 1) * W + x0] + I[y0 * W + x0];
+      const mean = sum / ((x1 - x0 + 1) * (y1 - y0 + 1));
+      out[y * w + x] = g[y * w + x] < mean * 0.86 ? 0 : 255;
+    }
+  }
+  return grayToCanvas(out, w, h);
+}
+
+function cleanCanvas(c, mode) {
+  if (mode === 'off') return c;
+  let o = enhanceCanvas(c);
+  if (mode === 'strong') {
+    const st = strongCanvas(o);
+    o.width = o.height = 0;
+    o = st;
+  }
+  return o;
+}
+
 function parsePages(str, total) {
   const raw = str.trim();
   if (!raw) {
@@ -993,6 +1196,7 @@ function renderFile() {
   const f = state.file;
   $('optPages').hidden = !(state.kind === 'pdf' && state.pages > 1);
   $('optEnhance').hidden = state.kind !== 'image';
+  renderStageUi();
   if (!f) return;
   let meta;
   if (state.kind === 'pdf') meta = state.pages === 1 ? t('page_one') : t('page_many', state.pages);
@@ -1045,6 +1249,13 @@ function renderResult() {
   $('out').hidden = r.empty;
   $('copyBtn').hidden = r.empty;
   $('dlBtn').hidden = r.empty;
+  $('docxBtn').hidden = r.empty;
+  const canPdf = !r.empty && state.exportPages.length > 0 && NON_LATIN.indexOf(r.langCode) === -1;
+  $('pdfBtn').hidden = !canPdf;
+  $('expHint').hidden = !canPdf;
+  $('docxBtn').disabled = $('pdfBtn').disabled = state.exporting;
+  $('docxBtn').textContent = t(state.exporting === 'docx' ? 'btn_docx_busy' : 'btn_docx');
+  $('pdfBtn').textContent = t(state.exporting === 'pdf' ? 'btn_pdf_busy' : 'btn_pdf');
   renderCopy();
 }
 
@@ -1084,6 +1295,10 @@ function clearFile() {
   state.dims = null;
   state.result = null;
   state.copied = false;
+  state.crop = null;
+  state.cropMode = false;
+  state.previewOn = false;
+  state.exportPages = [];
   $('out').value = '';
   $('pageRange').value = '';
   $('fileInput').value = '';
@@ -1134,6 +1349,7 @@ async function setFile(file) {
   } finally {
     state.busy = false;
     renderAll();
+    if (state.kind === 'image' && state.img) drawStage();
   }
 }
 
@@ -1172,7 +1388,7 @@ async function run() {
         setStatus('st_engine', [], true);
         try {
           await ensureTess();
-          worker = await window.Tesseract.createWorker(LANGS[document.querySelector('input[name="lang"]:checked').value], 1, {
+          worker = await window.Tesseract.createWorker(LANGS[$('langSel').value], 1, {
             logger: (m) => {
               if (myRun === state.runId && m.status === 'recognizing text') setProg(m.progress || 0);
             }
@@ -1202,19 +1418,21 @@ async function run() {
     let direct = 0;
     if (state.kind === 'image') {
       total = 1;
-      let canvas = imageToCanvas(state.img);
-      if ($('enhance').checked) {
+      let canvas = imageToCanvas(state.img, cropRect(state.img));
+      const mode = $('cleanup').value;
+      if (mode !== 'off') {
         setStatus('st_enhance', [], true);
         await new Promise((r) => setTimeout(r, 40));
         try {
-          const better = enhanceCanvas(canvas);
+          const better = cleanCanvas(canvas, mode);
           canvas.width = canvas.height = 0;
           canvas = better;
         } catch (e) {}
       }
       const d = await recognize(canvas, { key: 'st_image', args: [] });
+      const exp = await capturePage(canvas, d, null);
       canvas.width = canvas.height = 0;
-      parts.push({ n: 1, text: d.text || '', conf: typeof d.confidence === 'number' ? d.confidence : null });
+      parts.push({ n: 1, text: d.text || '', conf: typeof d.confidence === 'number' ? d.confidence : null, exp });
     } else {
       const list = parsePages($('pageRange').value, state.pages);
       if (list.length > MAX_PAGES) throw fail('e_too_many', [MAX_PAGES]);
@@ -1229,14 +1447,9 @@ async function run() {
         try { page = await state.pdf.getPage(list[i]); } catch (e) { throw fail('e_pdf'); }
         let txt = '';
         try { txt = directText(await page.getTextContent()); } catch (e) {}
-        if (txt.replace(/\s/g, '').length >= MIN_DIRECT) {
-          direct++;
-          parts.push({ n: list[i], text: txt, conf: null });
-          page.cleanup();
-          continue;
-        }
+        const isDirect = txt.replace(/\s/g, '').length >= MIN_DIRECT;
         const v1 = page.getViewport({ scale: 1 });
-        const vp = page.getViewport({ scale: Math.max(1, Math.min(4, PDF_SIDE / Math.max(v1.width, v1.height))) });
+        const vp = page.getViewport({ scale: Math.max(1, Math.min(4, (isDirect ? 1200 : PDF_SIDE) / Math.max(v1.width, v1.height))) });
         const canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(vp.width));
         canvas.height = Math.max(1, Math.round(vp.height));
@@ -1245,9 +1458,17 @@ async function run() {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         try { await page.render({ canvasContext: ctx, viewport: vp }).promise; } catch (e) { throw fail('e_pdf'); }
         page.cleanup();
+        if (isDirect) {
+          direct++;
+          const exp = await capturePage(canvas, null, { lines: txt.split('\n').filter((l) => l.trim()), ptW: v1.width, ptH: v1.height });
+          canvas.width = canvas.height = 0;
+          parts.push({ n: list[i], text: txt, conf: null, exp });
+          continue;
+        }
         const d = await recognize(canvas, label);
+        const exp = await capturePage(canvas, d, { ptW: v1.width, ptH: v1.height });
         canvas.width = canvas.height = 0;
-        parts.push({ n: list[i], text: d.text || '', conf: typeof d.confidence === 'number' ? d.confidence : null });
+        parts.push({ n: list[i], text: d.text || '', conf: typeof d.confidence === 'number' ? d.confidence : null, exp });
       }
       done = total;
       setProg(0);
@@ -1259,7 +1480,8 @@ async function run() {
     const confs = parts.filter((p) => p.conf !== null && clean(p.text)).map((p) => p.conf);
     const conf = confs.length ? Math.round(confs.reduce((a, b) => a + b, 0) / confs.length) : null;
     const hasText = parts.some((p) => clean(p.text).length > 0);
-    state.result = { text, kind: state.kind, pageCount: parts.length, conf, direct, empty: !hasText };
+    state.exportPages = parts.map((p) => p.exp).filter(Boolean);
+    state.result = { text, kind: state.kind, pageCount: parts.length, conf, direct, empty: !hasText, langCode: $('langSel').value };
     $('out').value = hasText ? text : '';
     setStatus(null);
     $('prog').hidden = true;
@@ -1310,21 +1532,357 @@ async function copyText() {
   }
 }
 
-function downloadText() {
-  const v = $('out').value;
+function baseName() {
+  return state.file ? state.file.name.replace(/\.[^.]+$/, '') : 'seocr';
+}
+
+function saveBlob(blob, name) {
   if (state.dlUrl) URL.revokeObjectURL(state.dlUrl);
-  state.dlUrl = URL.createObjectURL(new Blob(['﻿' + v], { type: 'text/plain;charset=utf-8' }));
+  state.dlUrl = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = state.dlUrl;
-  a.download = (state.file ? state.file.name.replace(/\.[^.]+$/, '') : 'seocr') + '.txt';
+  a.download = name;
   document.body.appendChild(a);
   a.click();
   a.remove();
 }
 
+function downloadText() {
+  saveBlob(new Blob(['﻿' + $('out').value], { type: 'text/plain;charset=utf-8' }), baseName() + '.txt');
+}
+
+async function capturePage(canvas, d, o) {
+  let blob = null;
+  try { blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.82)); } catch (e) {}
+  if (!blob) return null;
+  const words = (d && d.words ? d.words : [])
+    .filter((w) => w && w.text && w.text.trim() && w.bbox)
+    .map((w) => ({ t: w.text.trim(), x0: w.bbox.x0, y0: w.bbox.y0, x1: w.bbox.x1, y1: w.bbox.y1 }));
+  let lines = o && o.lines ? o.lines : [];
+  if (!words.length && !lines.length && d && d.text) lines = d.text.split('\n').filter((l) => l.trim());
+  return { blob, w: canvas.width, h: canvas.height, words, lines, ptW: o && o.ptW, ptH: o && o.ptH };
+}
+
+const CRC_TABLE = (() => {
+  const tb = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    tb[n] = c >>> 0;
+  }
+  return tb;
+})();
+
+function crc32(b) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < b.length; i++) c = CRC_TABLE[(c ^ b[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function zipStore(files) {
+  const enc = new TextEncoder();
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  const u16 = (v, n) => v.setUint16(n.o, n.v, true);
+  files.forEach((f) => {
+    const name = enc.encode(f.name);
+    const crc = crc32(f.data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true);
+    lh.setUint16(4, 20, true);
+    lh.setUint16(6, 0x0800, true);
+    lh.setUint16(8, 0, true);
+    lh.setUint16(10, 0, true);
+    lh.setUint16(12, 0x5821, true);
+    lh.setUint32(14, crc, true);
+    lh.setUint32(18, f.data.length, true);
+    lh.setUint32(22, f.data.length, true);
+    lh.setUint16(26, name.length, true);
+    lh.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(lh.buffer), name, f.data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true);
+    ch.setUint16(4, 20, true);
+    ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true);
+    ch.setUint16(12, 0, true);
+    ch.setUint16(14, 0x5821, true);
+    ch.setUint32(16, crc, true);
+    ch.setUint32(20, f.data.length, true);
+    ch.setUint32(24, f.data.length, true);
+    ch.setUint16(28, name.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + f.data.length;
+  });
+  let csize = 0;
+  central.forEach((c) => { csize += c.length; });
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, csize, true);
+  end.setUint32(16, offset, true);
+  return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]), { type: 'application/zip' });
+}
+
+function xmlEsc(s) {
+  return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function buildDocx(text) {
+  const enc = new TextEncoder();
+  const lines = text.replace(/\r/g, '').split('\n');
+  let body = '';
+  let seen = false;
+  lines.forEach((l) => {
+    const rtl = /[\u0590-\u08FF]/.test(l);
+    const pp = rtl ? '<w:bidi/>' : '';
+    const rp = rtl ? '<w:rtl/>' : '';
+    if (MARK_RE.test(l.trim())) {
+      body += '<w:p><w:pPr>' + (seen ? '<w:pageBreakBefore/>' : '') + '</w:pPr><w:r><w:rPr><w:color w:val="888888"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l.trim()) + '</w:t></w:r></w:p>';
+    } else if (l.trim()) {
+      body += '<w:p><w:pPr>' + pp + '</w:pPr><w:r><w:rPr>' + rp + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r></w:p>';
+    } else {
+      body += '<w:p/>';
+    }
+    seen = true;
+  });
+  const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const wns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+  const parts = [
+    { name: '[Content_Types].xml', data: head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>' },
+    { name: '_rels/.rels', data: head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>' },
+    { name: 'word/_rels/document.xml.rels', data: head + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>' },
+    { name: 'word/styles.xml', data: head + '<w:styles ' + wns + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Arial" w:eastAsia="SimSun"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>' },
+    { name: 'word/document.xml', data: head + '<w:document ' + wns + '><w:body>' + body + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>' }
+  ];
+  return zipStore(parts.map((p) => ({ name: p.name, data: enc.encode(p.data) })));
+}
+
+let pdfLibPromise = null;
+function ensurePdfLib() {
+  if (window.PDFLib) return Promise.resolve();
+  if (!pdfLibPromise) {
+    pdfLibPromise = loadScript(PDFLIB_SRC).then(() => {
+      if (!window.PDFLib) throw new Error('missing');
+    }).catch((e) => { pdfLibPromise = null; throw e; });
+  }
+  return pdfLibPromise;
+}
+
+async function buildSearchablePdf() {
+  await ensurePdfLib();
+  const lib = window.PDFLib;
+  const doc = await lib.PDFDocument.create();
+  const font = await doc.embedFont(lib.StandardFonts.Helvetica);
+  for (const pg of state.exportPages) {
+    const img = await doc.embedJpg(new Uint8Array(await pg.blob.arrayBuffer()));
+    let pw = pg.ptW;
+    let ph = pg.ptH;
+    if (!pw || !ph) {
+      const k = 842 / Math.max(pg.w, pg.h);
+      pw = pg.w * k;
+      ph = pg.h * k;
+    }
+    const page = doc.addPage([pw, ph]);
+    page.drawImage(img, { x: 0, y: 0, width: pw, height: ph });
+    const sx = pw / pg.w;
+    const sy = ph / pg.h;
+    pg.words.forEach((w) => {
+      try {
+        const size = Math.max(1, (w.y1 - w.y0) * sy);
+        const tw = font.widthOfTextAtSize(w.t, size);
+        const bw = (w.x1 - w.x0) * sx;
+        const fs = tw > 0 ? Math.max(1, Math.min(size * 2, (size * bw) / tw)) : size;
+        page.drawText(w.t, { x: w.x0 * sx, y: ph - w.y1 * sy + size * 0.2, size: fs, font, opacity: 0 });
+      } catch (e) {}
+    });
+    if (!pg.words.length) {
+      pg.lines.forEach((l, i) => {
+        try { page.drawText(l, { x: 24, y: ph - 24 - (i + 1) * 11, size: 9, font, opacity: 0 }); } catch (e) {}
+      });
+    }
+  }
+  return doc.save({ useObjectStreams: true });
+}
+
+async function exportAs(kind) {
+  if (state.exporting || !state.result) return;
+  state.exporting = kind;
+  renderResult();
+  setError(null);
+  try {
+    if (kind === 'docx') {
+      saveBlob(buildDocx($('out').value), baseName() + '.docx');
+    } else {
+      try { await ensurePdfLib(); } catch (e) { throw fail('e_pdflib'); }
+      const bytes = await buildSearchablePdf();
+      saveBlob(new Blob([bytes], { type: 'application/pdf' }), baseName() + '.pdf');
+    }
+  } catch (e) {
+    setError(e && e.key ? e.key : 'e_export');
+  } finally {
+    state.exporting = null;
+    renderResult();
+  }
+}
+
+function renderStageUi() {
+  const on = state.kind === 'image' && !!state.img;
+  $('stageBox').hidden = !on;
+  if (!on) return;
+  const c = cropRect(state.img);
+  $('cropBtn').textContent = t(state.cropMode ? 'btn_crop_done' : 'btn_crop');
+  $('cropBtn').setAttribute('aria-pressed', state.cropMode ? 'true' : 'false');
+  $('cropBtn').disabled = state.previewOn || state.busy;
+  $('cropReset').hidden = !c;
+  $('cropReset').disabled = state.busy;
+  $('viewBtn').textContent = t(state.previewBusy ? 'btn_prev_busy' : state.previewOn ? 'btn_prev_off' : 'btn_prev');
+  $('viewBtn').setAttribute('aria-pressed', state.previewOn ? 'true' : 'false');
+  $('viewBtn').disabled = state.previewBusy || state.busy || state.cropMode;
+  $('stageHint').textContent = t(state.previewOn ? 'stg_prev' : state.cropMode ? 'stg_drag' : c ? 'stg_crop' : 'stg_whole');
+  renderCropBox();
+}
+
+function renderCropBox() {
+  const b = $('cropBox');
+  const c = state.crop;
+  const show = !!c && c.w > 0 && c.h > 0 && !state.previewOn;
+  b.hidden = !show;
+  if (show) {
+    b.style.left = c.x * 100 + '%';
+    b.style.top = c.y * 100 + '%';
+    b.style.width = c.w * 100 + '%';
+    b.style.height = c.h * 100 + '%';
+  }
+  $('stage').classList.toggle('cropping', state.cropMode && !state.previewOn);
+}
+
+function drawStage(source) {
+  const cv = $('stageCv');
+  const src = source || (state.img && state.img.src);
+  if (!src) return;
+  const w = source ? source.width : state.img.w;
+  const h = source ? source.height : state.img.h;
+  const k = Math.min(1, 1200 / Math.max(w, h));
+  cv.width = Math.max(1, Math.round(w * k));
+  cv.height = Math.max(1, Math.round(h * k));
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(src, 0, 0, cv.width, cv.height);
+}
+
+async function showPreview() {
+  if (!state.img || state.previewBusy) return;
+  state.previewBusy = true;
+  renderStageUi();
+  await new Promise((r) => setTimeout(r, 30));
+  try {
+    let c = imageToCanvas(state.img, cropRect(state.img));
+    const mode = $('cleanup').value;
+    if (mode !== 'off') {
+      const better = cleanCanvas(c, mode);
+      c.width = c.height = 0;
+      c = better;
+    }
+    drawStage(c);
+    c.width = c.height = 0;
+    state.previewOn = true;
+  } catch (e) {
+    state.previewOn = false;
+    drawStage();
+  }
+  state.previewBusy = false;
+  renderStageUi();
+}
+
+function togglePreview() {
+  if (state.previewOn) {
+    state.previewOn = false;
+    drawStage();
+    renderStageUi();
+  } else {
+    showPreview();
+  }
+}
+
+function initStage() {
+  const stage = $('stage');
+  let drag = null;
+  const pt = (e) => {
+    const r = stage.getBoundingClientRect();
+    return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) };
+  };
+  stage.addEventListener('pointerdown', (e) => {
+    if (!state.cropMode || state.previewOn) return;
+    const p = pt(e);
+    const h = e.target.dataset ? e.target.dataset.h : null;
+    const c = state.crop;
+    if (h && c) {
+      drag = { m: 'rect', ax: h.indexOf('w') !== -1 ? c.x + c.w : c.x, ay: h.indexOf('n') !== -1 ? c.y + c.h : c.y };
+    } else if (c && e.target === $('cropBox')) {
+      drag = { m: 'move', ox: p.x - c.x, oy: p.y - c.y };
+    } else {
+      drag = { m: 'rect', ax: p.x, ay: p.y };
+      state.crop = { x: p.x, y: p.y, w: 0, h: 0 };
+    }
+    try { stage.setPointerCapture(e.pointerId); } catch (e2) {}
+    e.preventDefault();
+    renderCropBox();
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const p = pt(e);
+    if (drag.m === 'rect') {
+      state.crop = { x: Math.min(drag.ax, p.x), y: Math.min(drag.ay, p.y), w: Math.abs(p.x - drag.ax), h: Math.abs(p.y - drag.ay) };
+    } else {
+      const c = state.crop;
+      state.crop = { x: Math.max(0, Math.min(1 - c.w, p.x - drag.ox)), y: Math.max(0, Math.min(1 - c.h, p.y - drag.oy)), w: c.w, h: c.h };
+    }
+    renderCropBox();
+  });
+  const end = () => {
+    if (!drag) return;
+    drag = null;
+    if (state.crop && (state.crop.w < 0.02 || state.crop.h < 0.02)) state.crop = null;
+    renderStageUi();
+  };
+  stage.addEventListener('pointerup', end);
+  stage.addEventListener('pointercancel', end);
+  $('cropBtn').addEventListener('click', () => {
+    state.cropMode = !state.cropMode;
+    renderStageUi();
+  });
+  $('cropReset').addEventListener('click', () => {
+    state.crop = null;
+    renderStageUi();
+  });
+  $('viewBtn').addEventListener('click', togglePreview);
+  $('cleanup').addEventListener('change', () => { if (state.previewOn) showPreview(); });
+  const mq = window.matchMedia('(min-width: 1000px)');
+  const place = () => {
+    const box = $('stageBox');
+    if (mq.matches) $('result').parentNode.insertBefore(box, $('result'));
+    else $('fileList').parentNode.insertBefore(box, $('fileList').nextSibling);
+  };
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place);
+  else if (mq.addListener) mq.addListener(place);
+  $('langSel').addEventListener('change', renderLangHint);
+}
+
+function renderLangHint() {
+  $('langHint').hidden = BIG_LANGS.indexOf($('langSel').value) === -1;
+}
+
 function applyLang() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => { el.setAttribute('label', t(el.getAttribute('data-i18n-label'))); });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
   document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   $('langToggle').textContent = state.lang.toUpperCase();
@@ -1375,6 +1933,10 @@ function init() {
   $('cancelBtn').addEventListener('click', cancelRun);
   $('copyBtn').addEventListener('click', copyText);
   $('dlBtn').addEventListener('click', downloadText);
+  $('docxBtn').addEventListener('click', () => exportAs('docx'));
+  $('pdfBtn').addEventListener('click', () => exportAs('pdf'));
+  initStage();
+  renderLangHint();
   $('again').addEventListener('click', () => { clearFile(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   $('out').addEventListener('input', updateStats);
 
